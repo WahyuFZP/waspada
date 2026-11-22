@@ -18,6 +18,8 @@ services:
       - caddy_data:/data        # sertifikat HTTPS; jangan dihapus agar tidak kena batas Let's Encrypt
       - caddy_config:/config
     depends_on: [frontend, backend]
+    extra_hosts:
+      - "host.docker.internal:host-gateway" 
 
   frontend:
     build:

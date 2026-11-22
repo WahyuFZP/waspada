@@ -27,6 +27,11 @@
 	handle_path /web-api/* {
 		reverse_proxy web-scanner:8000
 	}
+	handle /grafana* {
+		reverse_proxy host.docker.internal:3000 {
+			header_up -Authorization
+		}
+	}
 	handle {
 		reverse_proxy frontend:3000
 	}
